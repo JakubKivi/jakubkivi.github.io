@@ -733,8 +733,10 @@ nav {
 .portfolio .portfolio-col .right-box .img-container img {
   z-index: 2;
   position: relative;
-  opacity: 0; /* Niewidoczny na starcie */
-  transform: scale(0.98); /* Opcjonalnie: lekko pomniejszony */
+  opacity: 0;
+  /* Niewidoczny na starcie */
+  transform: scale(0.98);
+  /* Opcjonalnie: lekko pomniejszony */
   transition: opacity 0.5s ease, transform 0.5s ease;
   margin-top: 0.6rem;
   max-width: 20rem;
@@ -1141,9 +1143,12 @@ nav {
   font-size: 1.5rem;
   width: 2rem;
   transition: 0.5s;
-  -webkit-user-select: none; /* Safari */ /* IE 10+ i Edge */
+  -webkit-user-select: none;
+  /* Safari */
+  /* IE 10+ i Edge */
   -moz-user-select: none;
-       user-select: none; /* Standardowa składnia */
+       user-select: none;
+  /* Standardowa składnia */
 }
 .modal .modal-content .subtitle-shadow .subtitle .arrow:hover {
   animation: blinkShine 0.6s;
@@ -1302,8 +1307,10 @@ nav {
 .modal .modal-content .modal-body .img-container img {
   position: relative;
   z-index: 2;
-  opacity: 0; /* Niewidoczny na starcie */
-  transform: scale(0.98); /* Opcjonalnie: lekko pomniejszony */
+  opacity: 0;
+  /* Niewidoczny na starcie */
+  transform: scale(0.98);
+  /* Opcjonalnie: lekko pomniejszony */
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
 .modal .modal-content .modal-body .img-container img.loaded {
@@ -1331,7 +1338,8 @@ nav {
 .modal .modal-content .journalText {
   white-space: pre-wrap;
   /* Tutaj nadajesz własny styl, by nie wyglądał jak <pre> */
-  font-family: inherit; /* Używa tej samej czcionki co reszta strony */
+  font-family: inherit;
+  /* Używa tej samej czcionki co reszta strony */
   word-break: break-word;
 }
 .modal .modal-content .journalTextInfo {
@@ -1368,6 +1376,98 @@ nav {
 }
 .modal .modal-content .modal-footer button:focus {
   outline: none !important;
+}
+.modal .modal-content {
+  /* Flatpickr overrides */
+}
+.modal .modal-content .flatpickr-calendar {
+  background: #331111;
+  box-shadow: 0 0 10px 2px rgba(192, 77, 0, 0.7450980392);
+  border: 1px solid rgba(192, 77, 0, 0.5176470588);
+  border-radius: 3px;
+}
+.modal .modal-content .flatpickr-calendar.arrowTop:before, .modal .modal-content .flatpickr-calendar.arrowTop:after, .modal .modal-content .flatpickr-calendar.arrowBottom:before, .modal .modal-content .flatpickr-calendar.arrowBottom:after {
+  display: none;
+  /* Hide default tooltip arrows */
+}
+.modal .modal-content .flatpickr-months .flatpickr-month {
+  background: #331111;
+  color: rgba(239, 136, 63, 0.8549019608);
+  fill: rgba(239, 136, 63, 0.8549019608);
+}
+.modal .modal-content .flatpickr-current-month .flatpickr-monthDropdown-months,
+.modal .modal-content .flatpickr-current-month input.cur-year {
+  color: rgba(239, 136, 63, 0.8549019608);
+  text-shadow: 0 0 2px rgba(192, 77, 0, 0.7450980392);
+}
+.modal .modal-content .flatpickr-current-month .flatpickr-monthDropdown-months:hover,
+.modal .modal-content .flatpickr-current-month input.cur-year:hover {
+  color: rgba(192, 77, 0, 0.9490196078);
+  background: transparent;
+}
+.modal .modal-content .flatpickr-months .flatpickr-prev-month,
+.modal .modal-content .flatpickr-months .flatpickr-next-month {
+  color: rgba(239, 136, 63, 0.8549019608);
+  fill: rgba(239, 136, 63, 0.8549019608);
+  transition: 0.3s;
+}
+.modal .modal-content .flatpickr-months .flatpickr-prev-month:hover svg,
+.modal .modal-content .flatpickr-months .flatpickr-next-month:hover svg {
+  fill: rgba(192, 77, 0, 0.9490196078);
+}
+.modal .modal-content span.flatpickr-weekday {
+  color: rgba(192, 77, 0, 0.5176470588);
+  font-weight: bold;
+}
+.modal .modal-content .flatpickr-day {
+  color: rgba(192, 77, 0, 0.8117647059);
+  border-radius: 3px;
+  transition: 0.3s;
+}
+.modal .modal-content .flatpickr-day:hover, .modal .modal-content .flatpickr-day:focus {
+  background: #110505;
+  border-color: rgba(192, 77, 0, 0.5176470588);
+  color: rgba(239, 136, 63, 0.8549019608);
+  text-shadow: 0 0 3px rgba(192, 77, 0, 0.7450980392);
+}
+.modal .modal-content .flatpickr-day.selected, .modal .modal-content .flatpickr-day.selected:hover, .modal .modal-content .flatpickr-day.selected:focus {
+  background: #110505;
+  border-color: rgba(192, 77, 0, 0.5176470588);
+  color: rgba(239, 136, 63, 0.8549019608);
+  text-shadow: 0 0 4px rgba(192, 77, 0, 0.7450980392);
+  box-shadow: inset 0px 0px 3px 1px rgba(192, 77, 0, 0.7450980392);
+}
+.modal .modal-content .flatpickr-day {
+  /* Disabled days styling to make them barely visible */
+}
+.modal .modal-content .flatpickr-day.flatpickr-disabled, .modal .modal-content .flatpickr-day.flatpickr-disabled:hover {
+  color: #110505 !important;
+  opacity: 0.5;
+  background: transparent;
+  border-color: transparent;
+  cursor: not-allowed;
+}
+.modal .modal-content .flatpickr-innerContainer {
+  border-top: 1px solid #110505;
+}
+.modal .modal-content {
+  /* Fix for input field inside your modal */
+}
+.modal .modal-content .modal-time .input-field {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(192, 77, 0, 0.5176470588);
+  color: rgba(239, 136, 63, 0.8549019608);
+  text-shadow: 0px 0px 4px rgba(192, 77, 0, 0.7450980392), 0px 0px 4px rgba(192, 77, 0, 0.7450980392);
+  text-align: center;
+  font-family: inherit;
+  font-size: inherit;
+  outline: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.modal .modal-content .modal-time .input-field:hover, .modal .modal-content .modal-time .input-field:focus {
+  border-bottom: 1px solid rgba(192, 77, 0, 0.9490196078);
 }
 
 body.modal-open .no-modal-content {
@@ -1468,13 +1568,16 @@ body.modal-open .no-modal-content {
 .loader {
   width: 40px;
   height: 40px;
-  border: 4px solid rgba(239, 136, 63, 0.3490196078); /* Kolor kółka */
-  border-top: 4px solid rgba(239, 136, 63, 0.8549019608); /* Kolor kręcącej się części */
+  border: 4px solid rgba(239, 136, 63, 0.3490196078);
+  /* Kolor kółka */
+  border-top: 4px solid rgba(239, 136, 63, 0.8549019608);
+  /* Kolor kręcącej się części */
   box-shadow: 0px -2px 5px 3px rgba(192, 77, 0, 0.7450980392);
   border-radius: 50%;
   animation: spin 3s linear infinite;
   z-index: 1;
-  position: absolute; /* Siedzi pod obrazkiem */
+  position: absolute;
+  /* Siedzi pod obrazkiem */
 }
 
 @keyframes spin {
