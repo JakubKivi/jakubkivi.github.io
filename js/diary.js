@@ -18,6 +18,7 @@ async function initDiaryDatepicker() {
         fpInstance = flatpickr("#journalDate", {
             enable: diaryDates,
             dateFormat: "Y-m-d",
+            defaultDate: diaryDates.slice(-1) || null,
             onChange: function(selectedDates, dateStr, instance) {
                 updateArrowsState(dateStr);
                 if (typeof onChangeDateDiary === 'function') {

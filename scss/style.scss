@@ -1531,6 +1531,7 @@ nav {
                 align-items: center;
                 justify-content: center;
 
+
                 @media only screen and (max-width: 769px) {
                     width: 100%;
                     margin-bottom: 0.5rem;
@@ -1538,10 +1539,118 @@ nav {
             }
 
             .diary-time {
-                margin: 0 2rem 0 2rem !important;
+                margin: 0 4rem 0 4rem !important;
 
                 @media only screen and (max-width: 769px) {
                     width: auto !important;
+                    margin: 0 1rem 0 1rem !important;
+                }
+
+                /* Flatpickr overrides */
+                .flatpickr-calendar {
+                    background: $start-bg-2;
+                    box-shadow: 0 0 10px 2px $modal-shadow;
+                    border: 1px solid $note;
+                    border-radius: 3px;
+
+                    &.arrowTop:before,
+                    &.arrowTop:after,
+                    &.arrowBottom:before,
+                    &.arrowBottom:after {
+                        display: none;
+                        /* Hide default tooltip arrows */
+                    }
+                }
+
+                .flatpickr-months .flatpickr-month {
+                    background: $start-bg-2;
+                    color: $font;
+                    fill: $font;
+                }
+
+                .flatpickr-current-month .flatpickr-monthDropdown-months,
+                .flatpickr-current-month input.cur-year {
+                    color: $font;
+                    text-shadow: 0 0 2px $font-shadow;
+
+                    &:hover {
+                        color: $a-portfolio;
+                        background: transparent;
+                    }
+                }
+
+                .flatpickr-months .flatpickr-prev-month,
+                .flatpickr-months .flatpickr-next-month {
+                    color: $font;
+                    fill: $font;
+                    transition: $note-hover-time;
+
+                    &:hover svg {
+                        fill: $a-portfolio;
+                    }
+                }
+
+                span.flatpickr-weekday {
+                    color: $note;
+                    font-weight: bold;
+                }
+
+                .flatpickr-day {
+                    color: $note-active;
+                    border-radius: 3px;
+                    transition: $note-hover-time;
+
+                    &:hover,
+                    &:focus {
+                        background: $start-bg-1;
+                        border-color: $note;
+                        color: $font;
+                        text-shadow: 0 0 3px $font-shadow;
+                    }
+
+                    &.selected,
+                    &.selected:hover,
+                    &.selected:focus {
+                        background: $start-bg-1;
+                        border-color: $note-border;
+                        color: $font;
+                        text-shadow: 0 0 4px $font-shadow;
+                        box-shadow: inset 0px 0px 3px 1px $font-shadow;
+                    }
+
+                    /* Disabled days styling to make them barely visible */
+                    &.flatpickr-disabled,
+                    &.flatpickr-disabled:hover {
+                        color: $start-bg-1 !important;
+                        opacity: 0.5;
+                        background: transparent;
+                        border-color: transparent;
+                        cursor: not-allowed;
+                    }
+                }
+
+                .flatpickr-innerContainer {
+                    border-top: 1px solid $start-bg-1;
+                }
+
+                /* Fix for input field inside your modal */
+                .modal-time .input-field {
+                    background: transparent;
+                    border: none;
+                    border-bottom: 1px solid $note;
+                    color: $font;
+                    text-shadow: 0px 0px 4px $font-shadow, 0px 0px 4px $font-shadow;
+                    text-align: center;
+                    font-family: inherit;
+                    font-size: inherit;
+                    outline: none;
+                    cursor: pointer;
+                    transition: $note-hover-time;
+
+                    &:hover,
+                    &:focus {
+                        border-bottom: 1px solid $a-portfolio;
+                    }
                 }
             }
 
@@ -1689,112 +1798,7 @@ nav {
             }
         }
 
-        /* Flatpickr overrides */
-        .flatpickr-calendar {
-            background: $start-bg-2;
-            box-shadow: 0 0 10px 2px $modal-shadow;
-            border: 1px solid $note;
-            border-radius: 3px;
 
-            &.arrowTop:before,
-            &.arrowTop:after,
-            &.arrowBottom:before,
-            &.arrowBottom:after {
-                display: none;
-                /* Hide default tooltip arrows */
-            }
-        }
-
-        .flatpickr-months .flatpickr-month {
-            background: $start-bg-2;
-            color: $font;
-            fill: $font;
-        }
-
-        .flatpickr-current-month .flatpickr-monthDropdown-months,
-        .flatpickr-current-month input.cur-year {
-            color: $font;
-            text-shadow: 0 0 2px $font-shadow;
-
-            &:hover {
-                color: $a-portfolio;
-                background: transparent;
-            }
-        }
-
-        .flatpickr-months .flatpickr-prev-month,
-        .flatpickr-months .flatpickr-next-month {
-            color: $font;
-            fill: $font;
-            transition: $note-hover-time;
-
-            &:hover svg {
-                fill: $a-portfolio;
-            }
-        }
-
-        span.flatpickr-weekday {
-            color: $note;
-            font-weight: bold;
-        }
-
-        .flatpickr-day {
-            color: $note-active;
-            border-radius: 3px;
-            transition: $note-hover-time;
-
-            &:hover,
-            &:focus {
-                background: $start-bg-1;
-                border-color: $note;
-                color: $font;
-                text-shadow: 0 0 3px $font-shadow;
-            }
-
-            &.selected,
-            &.selected:hover,
-            &.selected:focus {
-                background: $start-bg-1;
-                border-color: $note-border;
-                color: $font;
-                text-shadow: 0 0 4px $font-shadow;
-                box-shadow: inset 0px 0px 3px 1px $font-shadow;
-            }
-
-            /* Disabled days styling to make them barely visible */
-            &.flatpickr-disabled,
-            &.flatpickr-disabled:hover {
-                color: $start-bg-1 !important;
-                opacity: 0.5;
-                background: transparent;
-                border-color: transparent;
-                cursor: not-allowed;
-            }
-        }
-
-        .flatpickr-innerContainer {
-            border-top: 1px solid $start-bg-1;
-        }
-
-        /* Fix for input field inside your modal */
-        .modal-time .input-field {
-            background: transparent;
-            border: none;
-            border-bottom: 1px solid $note;
-            color: $font;
-            text-shadow: 0px 0px 4px $font-shadow, 0px 0px 4px $font-shadow;
-            text-align: center;
-            font-family: inherit;
-            font-size: inherit;
-            outline: none;
-            cursor: pointer;
-            transition: $note-hover-time;
-
-            &:hover,
-            &:focus {
-                border-bottom: 1px solid $a-portfolio;
-            }
-        }
 
     }
 }
