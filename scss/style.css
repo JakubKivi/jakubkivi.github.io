@@ -1247,11 +1247,12 @@ nav {
   }
 }
 .modal .modal-content .subtitle-shadow .diary-time {
-  margin: 0 2rem 0 2rem !important;
+  margin: 0 4rem 0 4rem !important;
 }
 @media only screen and (max-width: 769px) {
   .modal .modal-content .subtitle-shadow .diary-time {
     width: auto !important;
+    margin: 0 1rem 0 1rem !important;
   }
 }
 .modal .modal-content .subtitle-shadow .diary-subtitle {

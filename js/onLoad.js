@@ -3,15 +3,6 @@ var animationTime = 1500; //for dev set to 0  remember to change in css too
 onLoad();
 function onLoad() {
   onSelectorClicked();
-
-  const today = new Date().toISOString().split("T")[0];
-
-  // Znajdujemy input i przypisujemy wartość do atrybutu max
-  const dateInput = document.getElementById("journalDate");
-  dateInput.setAttribute("max", today);
-
-  // Opcjonalnie: ustawiamy domyślną wartość na dzisiaj
-  dateInput.value = today;
 }
 
 //========================Scrollowanie do dobrego hasha

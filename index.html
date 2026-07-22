@@ -20,6 +20,9 @@
         <meta name="msapplication-config" content="assets/favicon/browserconfig.xml">
         <meta name="theme-color" content="#331111">
 
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
         <!-- Font Awesome icons (free version)-->
         <script src="https://kit.fontawesome.com/c3c832fe60.js" crossorigin="anonymous"></script>
 
@@ -2084,8 +2087,12 @@
                         <div onclick="arrowDiary(0)" class="arrow arrow-left" id="diaryArrowLeft">
                             &#x27A4;
                         </div>
-                        <div class="modal-time diary-time">
+                        <!-- <div class="modal-time diary-time">
                             <input class="input-field" type="date" id="journalDate" min="2026-02-24" onchange="onChangeDateDiary()">
+                        </div> -->
+                        <div class="modal-time diary-time">
+                            <!-- Changed type to text for the library to attach its own calendar -->
+                            <input class="input-field" type="text" id="journalDate" placeholder="Select date">
                         </div>
                         <div onclick="arrowDiary(1)" class="arrow arrow-inactive"  id="diaryArrowRight">
                             &#x27A4;

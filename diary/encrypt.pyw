@@ -2,6 +2,7 @@ import os
 import sys
 import base64
 import json
+import re
 import tkinter as tk
 from tkinter import messagebox
 from datetime import datetime
@@ -170,6 +171,18 @@ class EncryptorApp:
         else:
             self.execute_encryption()
 
+    def update_dates_manifest(self):
+        # Scan directory for YYYY-MM-DD.json files and update dates.json
+        dates = []
+        for filename in os.listdir(SCRIPT_DIR):
+            match = re.match(r"^(\d{4}-\d{2}-\d{2})\.json$", filename)
+            if match:
+                dates.append(match.group(1))
+                
+        manifest_path = os.path.join(SCRIPT_DIR, "dates.json")
+        with open(manifest_path, "w") as f:
+            json.dump(dates, f)
+
     def execute_encryption(self):
         try:
             with open(self.input_path, 'rb') as f:
@@ -203,6 +216,8 @@ class EncryptorApp:
             with open(self.output_path, 'w') as f:
                 json.dump(output_data, f, indent=4)
             
+            self.update_dates_manifest()
+            
             self.show_confirmation_screen(
                 f"Encrypted JSON saved successfully.\n\nDo you want to clear the contents of the original text.txt file?",
                 self.clear_input_file,
@@ -214,7 +229,6 @@ class EncryptorApp:
 
     def clear_input_file(self):
         try:
-            # Clear contents by opening in write mode and immediately closing
             open(self.input_path, 'w').close()
             self.show_message_screen("The text.txt file has been cleared.", self.show_main_screen)
         except Exception as e:

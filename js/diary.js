@@ -1,6 +1,42 @@
 const b64ToUint8 = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
 
 var logged = false;
+let diaryDates = [];
+let fpInstance = null;
+
+
+async function initDiaryDatepicker() {
+    try {
+        const response = await fetch('diary/dates.json');
+        if (!response.ok) throw new Error("Failed to fetch dates.json");
+        
+        const fetchedDates = await response.json(); 
+        
+        // Sort chronologically
+        diaryDates = fetchedDates.sort((a, b) => new Date(a) - new Date(b)); 
+        
+        fpInstance = flatpickr("#journalDate", {
+            enable: diaryDates,
+            dateFormat: "Y-m-d",
+            onChange: function(selectedDates, dateStr, instance) {
+                updateArrowsState(dateStr);
+                if (typeof onChangeDateDiary === 'function') {
+                    onChangeDateDiary();
+                }
+            }
+        });
+
+        // Init arrows state for the starting date
+        const initialDate = document.getElementById("journalDate").value;
+        if (initialDate) updateArrowsState(initialDate);
+
+    } catch (error) {
+        console.error("Calendar initialization failed:", error);
+    }
+}
+
+// Call on load
+document.addEventListener("DOMContentLoaded", initDiaryDatepicker);
 
 async function decryptEntry() {
   const date = document.getElementById("journalDate").value;
@@ -81,40 +117,50 @@ function onChangeDateDiary() {
 }
 
 function arrowDiary(direction) {
-  const dateInput = document.getElementById("journalDate");
-  var date = new Date(dateInput.value);
+    if (!diaryDates.length || !fpInstance) return;
 
-  var min = new Date(dateInput.getAttribute("min"));
-  var max = new Date(dateInput.getAttribute("max"));
-  min.setDate(min.getDate() + 1);
-  max.setDate(max.getDate() - 1);
+    const currentDate = document.getElementById("journalDate").value;
+    const currentIndex = diaryDates.indexOf(currentDate);
 
-  if (!direction) {
-    //lewo
-    if (min.getTime() === date.getTime()) {
-      document.getElementById("diaryArrowLeft").classList.add("arrow-inactive");
+    // Prevent action if date is not in array
+    if (currentIndex === -1) return; 
+
+    // direction: false -> left, true -> right
+    let newIndex = direction ? currentIndex + 1 : currentIndex - 1;
+
+    // Check boundaries
+    if (newIndex >= 0 && newIndex < diaryDates.length) {
+        const newDate = diaryDates[newIndex];
+        
+        // Set new date and trigger onChange event (true)
+        fpInstance.setDate(newDate, true);
+
+        if (typeof logged !== 'undefined' && (logged || document.getElementById("journalPwd").value != "")) {
+            if (typeof decryptEntry === 'function') {
+                decryptEntry();
+            }
+        }
+    }
+}
+
+function updateArrowsState(currentDate) {
+    const currentIndex = diaryDates.indexOf(currentDate);
+    const arrowLeft = document.getElementById("diaryArrowLeft");
+    const arrowRight = document.getElementById("diaryArrowRight");
+
+    if (!arrowLeft || !arrowRight) return;
+
+    // Disable left arrow if first element
+    if (currentIndex <= 0) {
+        arrowLeft.classList.add("arrow-inactive");
     } else {
-      document
-        .getElementById("diaryArrowRight")
-        .classList.remove("arrow-inactive");
+        arrowLeft.classList.remove("arrow-inactive");
     }
 
-    dateInput.stepDown(1);
-  } else {
-    if (max.getTime() === date.getTime()) {
-      document
-        .getElementById("diaryArrowRight")
-        .classList.add("arrow-inactive");
+    // Disable right arrow if last element
+    if (currentIndex >= diaryDates.length - 1 || currentIndex === -1) {
+        arrowRight.classList.add("arrow-inactive");
     } else {
-      document
-        .getElementById("diaryArrowLeft")
-        .classList.remove("arrow-inactive");
+        arrowRight.classList.remove("arrow-inactive");
     }
-    //prawo
-    dateInput.stepUp(1);
-  }
-
-  if (logged || document.getElementById("journalPwd").value != "") {
-    decryptEntry();
-  }
 }
