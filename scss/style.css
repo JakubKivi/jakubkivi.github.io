@@ -1256,79 +1256,6 @@ nav {
   }
 }
 .modal .modal-content .subtitle-shadow .diary-time {
-  /* Flatpickr overrides */
-}
-.modal .modal-content .subtitle-shadow .diary-time .flatpickr-calendar {
-  background: #331111;
-  box-shadow: 0 0 10px 2px rgba(192, 77, 0, 0.7450980392);
-  border: 1px solid rgba(192, 77, 0, 0.5176470588);
-  border-radius: 3px;
-}
-.modal .modal-content .subtitle-shadow .diary-time .flatpickr-calendar.arrowTop:before, .modal .modal-content .subtitle-shadow .diary-time .flatpickr-calendar.arrowTop:after, .modal .modal-content .subtitle-shadow .diary-time .flatpickr-calendar.arrowBottom:before, .modal .modal-content .subtitle-shadow .diary-time .flatpickr-calendar.arrowBottom:after {
-  display: none;
-  /* Hide default tooltip arrows */
-}
-.modal .modal-content .subtitle-shadow .diary-time .flatpickr-months .flatpickr-month {
-  background: #331111;
-  color: rgba(239, 136, 63, 0.8549019608);
-  fill: rgba(239, 136, 63, 0.8549019608);
-}
-.modal .modal-content .subtitle-shadow .diary-time .flatpickr-current-month .flatpickr-monthDropdown-months,
-.modal .modal-content .subtitle-shadow .diary-time .flatpickr-current-month input.cur-year {
-  color: rgba(239, 136, 63, 0.8549019608);
-  text-shadow: 0 0 2px rgba(192, 77, 0, 0.7450980392);
-}
-.modal .modal-content .subtitle-shadow .diary-time .flatpickr-current-month .flatpickr-monthDropdown-months:hover,
-.modal .modal-content .subtitle-shadow .diary-time .flatpickr-current-month input.cur-year:hover {
-  color: rgba(192, 77, 0, 0.9490196078);
-  background: transparent;
-}
-.modal .modal-content .subtitle-shadow .diary-time .flatpickr-months .flatpickr-prev-month,
-.modal .modal-content .subtitle-shadow .diary-time .flatpickr-months .flatpickr-next-month {
-  color: rgba(239, 136, 63, 0.8549019608);
-  fill: rgba(239, 136, 63, 0.8549019608);
-  transition: 0.3s;
-}
-.modal .modal-content .subtitle-shadow .diary-time .flatpickr-months .flatpickr-prev-month:hover svg,
-.modal .modal-content .subtitle-shadow .diary-time .flatpickr-months .flatpickr-next-month:hover svg {
-  fill: rgba(192, 77, 0, 0.9490196078);
-}
-.modal .modal-content .subtitle-shadow .diary-time span.flatpickr-weekday {
-  color: rgba(192, 77, 0, 0.5176470588);
-  font-weight: bold;
-}
-.modal .modal-content .subtitle-shadow .diary-time .flatpickr-day {
-  color: rgba(192, 77, 0, 0.8117647059);
-  border-radius: 3px;
-  transition: 0.3s;
-}
-.modal .modal-content .subtitle-shadow .diary-time .flatpickr-day:hover, .modal .modal-content .subtitle-shadow .diary-time .flatpickr-day:focus {
-  background: #110505;
-  border-color: rgba(192, 77, 0, 0.5176470588);
-  color: rgba(239, 136, 63, 0.8549019608);
-  text-shadow: 0 0 3px rgba(192, 77, 0, 0.7450980392);
-}
-.modal .modal-content .subtitle-shadow .diary-time .flatpickr-day.selected, .modal .modal-content .subtitle-shadow .diary-time .flatpickr-day.selected:hover, .modal .modal-content .subtitle-shadow .diary-time .flatpickr-day.selected:focus {
-  background: #110505;
-  border-color: rgba(192, 77, 0, 0.5176470588);
-  color: rgba(239, 136, 63, 0.8549019608);
-  text-shadow: 0 0 4px rgba(192, 77, 0, 0.7450980392);
-  box-shadow: inset 0px 0px 3px 1px rgba(192, 77, 0, 0.7450980392);
-}
-.modal .modal-content .subtitle-shadow .diary-time .flatpickr-day {
-  /* Disabled days styling to make them barely visible */
-}
-.modal .modal-content .subtitle-shadow .diary-time .flatpickr-day.flatpickr-disabled, .modal .modal-content .subtitle-shadow .diary-time .flatpickr-day.flatpickr-disabled:hover {
-  color: #110505 !important;
-  opacity: 0.5;
-  background: transparent;
-  border-color: transparent;
-  cursor: not-allowed;
-}
-.modal .modal-content .subtitle-shadow .diary-time .flatpickr-innerContainer {
-  border-top: 1px solid #110505;
-}
-.modal .modal-content .subtitle-shadow .diary-time {
   /* Fix for input field inside your modal */
 }
 .modal .modal-content .subtitle-shadow .diary-time .modal-time .input-field {
@@ -1588,4 +1515,114 @@ body.modal-open .no-modal-content {
   100% {
     transform: rotate(360deg);
   }
+}
+/* Flatpickr overrides */
+.flatpickr-calendar {
+  background: #331111;
+  border: 1px solid rgba(192, 77, 0, 0.5176470588);
+  border-radius: 3px;
+  /* Podwójny cień: neonowy blisko krawędzi + głęboki czarny pod spodem dla odcięcia */
+  box-shadow: 0 0 10px 2px rgba(192, 77, 0, 0.7450980392), 0 0 40px 15px rgba(0, 0, 0, 0.85);
+}
+.flatpickr-calendar.arrowTop:before, .flatpickr-calendar.arrowTop:after, .flatpickr-calendar.arrowBottom:before, .flatpickr-calendar.arrowBottom:after {
+  display: none;
+  /* Hide default tooltip arrows */
+}
+
+.flatpickr-months .flatpickr-month {
+  background: #331111;
+  color: rgba(239, 136, 63, 0.8549019608);
+  fill: rgba(239, 136, 63, 0.8549019608);
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months,
+.flatpickr-current-month input.cur-year {
+  color: rgba(239, 136, 63, 0.8549019608);
+  text-shadow: 0 0 2px rgba(192, 77, 0, 0.7450980392);
+}
+.flatpickr-current-month .flatpickr-monthDropdown-months:hover,
+.flatpickr-current-month input.cur-year:hover {
+  color: rgba(192, 77, 0, 0.9490196078);
+  background: transparent;
+}
+
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month {
+  color: rgba(239, 136, 63, 0.8549019608);
+  fill: rgba(239, 136, 63, 0.8549019608);
+  transition: 0.3s;
+}
+.flatpickr-months .flatpickr-prev-month:hover svg,
+.flatpickr-months .flatpickr-next-month:hover svg {
+  fill: rgba(192, 77, 0, 0.9490196078);
+}
+
+span.flatpickr-weekday {
+  color: rgba(192, 77, 0, 0.5176470588);
+  font-weight: bold;
+}
+
+.flatpickr-day {
+  color: rgba(192, 77, 0, 0.8117647059);
+  border-radius: 3px;
+  transition: 0.3s;
+}
+.flatpickr-day:hover, .flatpickr-day:focus {
+  background: #110505;
+  border-color: rgba(192, 77, 0, 0.5176470588);
+  color: rgba(239, 136, 63, 0.8549019608);
+  text-shadow: 0 0 3px rgba(192, 77, 0, 0.7450980392);
+}
+.flatpickr-day.selected, .flatpickr-day.selected:hover, .flatpickr-day.selected:focus {
+  background: #110505;
+  border-color: rgba(192, 77, 0, 0.5176470588);
+  color: rgba(239, 136, 63, 0.8549019608);
+  text-shadow: 0 0 4px rgba(192, 77, 0, 0.7450980392);
+  box-shadow: inset 0px 0px 3px 1px rgba(192, 77, 0, 0.7450980392);
+}
+.flatpickr-day {
+  /* Styl dla dzisiejszego dnia (usuwa domyślną szarą/niebieską ramkę Flatpickra) */
+}
+.flatpickr-day.today {
+  border-color: rgba(192, 77, 0, 0.8117647059);
+}
+.flatpickr-day.today:hover, .flatpickr-day.today:focus {
+  border-color: rgba(239, 136, 63, 0.8549019608);
+  background: #110505;
+  color: rgba(239, 136, 63, 0.8549019608);
+}
+.flatpickr-day {
+  /* Disabled days AND days from previous/next months styling */
+  /* Dodane specyficzne klasy ze stanem selected, aby "zabić" domyślny niebieski */
+}
+.flatpickr-day.flatpickr-disabled, .flatpickr-day.flatpickr-disabled:hover, .flatpickr-day.prevMonthDay, .flatpickr-day.nextMonthDay, .flatpickr-day.selected.prevMonthDay, .flatpickr-day.selected.nextMonthDay {
+  color: #110505 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+
+.flatpickr-innerContainer {
+  border-top: 1px solid #110505;
+}
+
+/* Fix for input field inside your modal */
+.modal-time .input-field {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(192, 77, 0, 0.5176470588);
+  color: rgba(239, 136, 63, 0.8549019608);
+  text-shadow: 0px 0px 4px rgba(192, 77, 0, 0.7450980392), 0px 0px 4px rgba(192, 77, 0, 0.7450980392);
+  text-align: center;
+  font-family: inherit;
+  font-size: inherit;
+  outline: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.modal-time .input-field:hover, .modal-time .input-field:focus {
+  border-bottom: 1px solid rgba(192, 77, 0, 0.9490196078);
 }/*# sourceMappingURL=style.css.map */
