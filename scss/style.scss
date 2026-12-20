@@ -517,6 +517,16 @@ nav {
                 font-size: 3.5svh;
             }
 
+            .typing-line {
+                display: inline-block;
+                position: relative;
+                left: 0.8125em;
+
+                @media only screen and (max-width: 769px) {
+                    left: 0.85em;
+                }
+            }
+
             div {
                 display: inline-block;
             }

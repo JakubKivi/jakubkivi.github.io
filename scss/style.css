@@ -390,6 +390,16 @@ nav {
     font-size: 3.5svh;
   }
 }
+.start .starting-left-div .second-line .typing-line {
+  display: inline-block;
+  position: relative;
+  left: 0.8125em;
+}
+@media only screen and (max-width: 769px) {
+  .start .starting-left-div .second-line .typing-line {
+    left: 0.85em;
+  }
+}
 .start .starting-left-div .second-line div {
   display: inline-block;
 }
